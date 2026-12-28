@@ -4,7 +4,7 @@
 
 Ship a polished `v1.1.0` with two first-class choices: the existing static,
 credential-free workflow and an opt-in API-managed workflow. Provide guided country and
-device selection, release both paths publicly under MIT, and migrate the download VM to
+device selection, release both paths publicly under MIT, and migrate the target host to
 verified API-managed operation.
 
 ## Goal and stop condition

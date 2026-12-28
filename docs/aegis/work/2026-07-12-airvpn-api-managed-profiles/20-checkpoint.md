@@ -5,7 +5,7 @@ Updated: 2026-07-29
 ## TodoCheckpointDraft
 
 - **Current todo:** complete Task 16 protected-main integration and publish `v1.1.0` from
-  the exact reviewed tree. DownloadVM's persistent `wg-healthcheck@wg0.timer` remains
+  the exact reviewed tree. The target host's persistent `wg-healthcheck@wg0.timer` remains
   enabled in API mode. A 2026-07-29 live check found a clean seven-day service history,
   current `healthy/all_checks_passed` status, a fresh tunnel handshake, proved qBittorrent
   binding, advanced provider state and an updated active profile consistent with managed
@@ -73,8 +73,8 @@ Updated: 2026-07-29
   immutable commit and remains reproducible on Ubuntu 22.04's Git 2.34 without relying on
   the newer `git archive --mtime` option; behavioral tests cover annotated tags and archive
   timestamps.
-- **Active slice:** exact runtime candidate `f0beafc` is installed on the download VM in API
-  mode with fixed device `DownloadVM` and country policy `GB NL BE DE IE`. After the earlier
+- **Active slice:** exact runtime candidate `f0beafc` is installed on the target host in API
+  mode with the configured fixed device and country policy `GB NL BE DE IE`. After the earlier
   deliberate rollback drill and resolver-failure rollback, a fresh complete preflight
   matched every reviewed installed byte, configuration/snapshot digest, root-only
   credential boundary, inactive runtime mask, free lock, recovery postcondition, live
