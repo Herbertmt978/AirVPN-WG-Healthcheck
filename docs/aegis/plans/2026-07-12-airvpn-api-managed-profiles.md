@@ -6,7 +6,7 @@ Ship `v1.1.0` as a dual-mode product: preserve the existing static,
 credential-free healthcheck and add an explicitly selected API-managed mode that can
 provision, adopt, rotate, verify, and roll back an AirVPN WireGuard profile without
 exposing credentials or running untrusted profile content as root. Publish the MIT-licensed
-release and migrate the download VM through a controlled rollback drill.
+release and migrate the target host through a controlled rollback drill.
 
 ## Architecture
 
@@ -78,7 +78,7 @@ actionlint
 The exact outgoing history, extracted archives, and deployed runtime tree are scanned with
 redacted Gitleaks. Live acceptance additionally proves AirVPN egress, policy routing,
 qBittorrent TCP/UDP ownership, public-peer source routing when peers are available, and
-verified rollback on the download VM.
+verified rollback on the target host.
 
 ## Plan basis
 
@@ -740,7 +740,7 @@ device lifecycle scope.
   workspace/index checks, staged install, and independent code/security reviews.
 - [x] **Commit.** `git commit -m "Record managed-profile architecture"` (`a57b535`).
 
-## Task 15: Download VM authenticated acceptance and rollback drill
+## Task 15: Target host authenticated acceptance and rollback drill
 
 **Files:** no repository secret files; remote root-only runtime/config/state paths only.
 

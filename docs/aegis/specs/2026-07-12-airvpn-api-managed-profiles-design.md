@@ -9,7 +9,7 @@ Date: 2026-07-12
 - **Outcome:** retain the existing credential-free workflow and add an opt-in,
   API-managed workflow that can securely provision and rotate AirVPN WireGuard
   profiles for unattended hosts.
-- **Primary deployment:** migrate the download VM to API-managed mode while
+- **Primary deployment:** migrate the target host to API-managed mode while
   keeping qBittorrent traffic bound to and verified through AirVPN.
 - **Success evidence:** deterministic tests, malicious-input tests, crash-boundary
   rollback tests, full secret scans, reproducible release validation, an authenticated
@@ -855,7 +855,7 @@ public documentation and release metadata consistently.
 - After merge, push only `main`, require green CI on that exact commit, create and push only
   the annotated `v1.1.0` tag, require tag/release checks, and then verify the published
   release and freshly downloaded assets.
-- The download VM timer is quiesced; current configs and service state are backed up and
+- The target host timer is quiesced; current configs and service state are backed up and
   hashed; API mode is adopted only if the generated device identity matches.
 - One controlled managed rotation must pass tunnel identity, handshake, route/rule,
   AirVPN egress, qBittorrent TCP/UDP binding, and public-peer source checks. Public-peer
@@ -892,5 +892,5 @@ and guided setup helper, plus the deliberate exclusion of automatic device lifec
 
 The repository owner approved this specification and the MIT License on 2026-07-12.
 Approval authorizes both public modes, the guided setup helper, API-managed migration of
-the download VM, and a `v1.1.0` release. It does not authorize automatic AirVPN device or
+the target host, and a `v1.1.0` release. It does not authorize automatic AirVPN device or
 port lifecycle.

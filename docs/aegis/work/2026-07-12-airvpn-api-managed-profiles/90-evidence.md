@@ -549,7 +549,7 @@ the actual release contract successfully.
 - A Windows-mounted staged-installer run was rejected only by the expected lack of native
   POSIX ownership/mode semantics and is not counted as release evidence; the corresponding
   fresh native-Linux root and non-root installer gates above passed.
-- The preserved exact `47e7511` tar was transferred to the download VM in a private,
+- The preserved exact `47e7511` tar was transferred to the target host in a private,
   root-owned staging area and independently matched
   `b51557be42032af357cc1e974b91944876ec8eba77d2b1e05159d94e1abed29c` before extraction.
   `install.sh --quiesce wg0` completed successfully. Every installed program, helper,
@@ -650,7 +650,7 @@ the actual release contract successfully.
   `qbittorrent=proved`, all five policy countries (`GB NL BE DE IE`) were publicly eligible,
   and the unmodified provider ledger recorded five active attempts, one natural slot, and
   zero backoff.
-- The sixth authenticated dry run used the fixed `DownloadVM` device and five-country
+- The sixth authenticated dry run used the configured fixed device and five-country
   allowlist through the non-interactive setup path. It returned rc 0 with only the fixed
   redacted success contract: the provider body passed the bounded response, strict canonical
   WireGuard, expected-endpoint, and fixed-device identity checks. No profile, endpoint,
@@ -681,7 +681,7 @@ the actual release contract successfully.
   artifact existed; timer and worker were inactive under the runtime mask; all locks were
   free; `wg0` and qBittorrent were proved; all five policy countries were publicly eligible;
   and the strict provider ledger exposed exactly three available slots with zero backoff.
-- Exactly one non-interactive API apply used fixed device `DownloadVM`, countries
+- Exactly one non-interactive API apply used the configured fixed device, countries
   `GB NL BE DE IE`, and the root-only out-of-repository credential file while leaving the
   timer disabled. It returned rc 0, empty stderr, and byte-for-byte the setup tool's fixed
   redacted twelve-line success contract. No retry was made. The prospective validation,
@@ -759,7 +759,7 @@ paired rollback drill and controlled successful rotation.
   `2453a854c1478873723802279aedefb0453e6f6cbc1a803d8fdf0017fa25e038`,
   and `398b6f1423e6f238e13ebd8bc0791ea4f15903438fc02b5a98dbdf6239feb253`.
   Pinned Gitleaks 8.30.1 found no leak in reachable history or either extracted archive.
-- Before deployment, DownloadVM matched exact installed `92e2890` program/setup/systemd
+- Before deployment, the target host matched exact installed `92e2890` program/setup/systemd
   bytes and the expected profile, pre-managed snapshot, transaction backup, API
   configuration, and provider-state digests. Source and installed credentials passed
   root-only metadata checks without being read. The runtime mask, inactive timer/worker,
@@ -783,7 +783,7 @@ paired rollback drill and controlled successful rotation.
   rotation with no retry. It keeps the timer masked and defers five-cycle observation,
   credential replacement, merge, tag, and publication to later reviewed stages.
 - At the scheduled continuation, local branch `43d7077f60319df768c89e36afbcfcc872abc42d`
-  was clean and DownloadVM matched every exact reviewed runtime/setup/systemd byte, including
+  was clean and the target host matched every exact reviewed runtime/setup/systemd byte, including
   provider-helper SHA-256
   `d4d41226d3d77bee97f7994d221a3f1124f5b094a9db8fb423b1c6f2cacd0653`.
   The original active profile, immutable pre-managed snapshot, old-profile transaction
@@ -795,7 +795,7 @@ paired rollback drill and controlled successful rotation.
   remained in the current credential-free eligible inventory.
 - The strict provider-state parser confirmed five active authenticated attempts, one natural
   rolling slot, two active exclusions, `failure_class=none`, zero backoff, and exact binding
-  to fixed device `DownloadVM` and the installed credential metadata. The preflight read the
+  to the configured fixed device and the installed credential metadata. The preflight read the
   ledger only for validation and aggregates; it did not reset, rewrite, bypass, or disclose
   any attempt epoch, exclusion name, or provider response.
 - Exactly one `wg-healthcheck rotate wg0 --apply` invocation then consumed that slot. It
@@ -824,7 +824,7 @@ paired rollback drill and controlled successful rotation.
   8.30.1 over the complete worktree with redaction enabled. No credential, provider payload,
   endpoint, address, server, or generated profile was added to the repository evidence.
 - On 2026-07-17, a fresh redacted preflight found branch `8da7f710b453f620218949101a65dd18885d3c01`
-  clean and DownloadVM still byte-identical to the accepted runtime and live state. Both
+  clean and the target host still byte-identical to the accepted runtime and live state. Both
   credentials passed root-only metadata checks without being read. Timer/worker inactivity,
   the runtime mask, free setup/interface/global locks, cleared recovery/staging artifacts,
   active `wg0`, qBittorrent ownership, exact `GB NL BE DE IE` policy, current public country
@@ -873,11 +873,11 @@ paired rollback drill and controlled successful rotation.
 - A separate read-only containment audit then matched the accepted profile, health
   configuration, pre-managed snapshot, transaction backup, provider state, and provider
   helper digests. Both credentials passed strict metadata and silent equality checks;
-  `wg0` had a fresh single-peer handshake; API policy was exactly fixed device `DownloadVM`
+  `wg0` had a fresh single-peer handshake; API policy was exactly the configured fixed device
   and countries `GB NL BE DE IE` with managed rotation enabled; qBittorrent was proved;
   all locks were free; recovery and probe artifacts were absent; and the timer/worker were
   still inactive under the runtime mask.
-- The runtime mask was removed and DownloadVM's own
+- The runtime mask was removed and the target host's own
   `wg-healthcheck@wg0.timer` was persistently enabled. Its immediate timer-owned check and
   a separate normal one-minute recurrence both completed exactly as
   `healthy/all_checks_passed`. After each observation the timer was enabled and active, the
